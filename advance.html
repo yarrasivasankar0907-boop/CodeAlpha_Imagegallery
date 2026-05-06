@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Advanced Gallery</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #111; color: white; }
+
+    .filters button {
+      margin: 5px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gallery img {
+      width: 200px;
+      margin: 10px;
+      border-radius: 10px;
+      transition: 0.4s;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.1) rotate(2deg);
+    }
+
+    #lightbox {
+      position: fixed;
+      display: none;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+
+    #lightbox img {
+      width: 60%;
+      animation: zoom 0.4s;
+    }
+
+    @keyframes zoom {
+      from {transform: scale(0.5);}
+      to {transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+
+<h2>Image Gallery</h2>
+
+<div class="filters">
+  <button onclick="filter('all')">All</button>
+  <button onclick="filter('nature')">Nature</button>
+  <button onclick="filter('tech')">Tech</button>
+</div>
+
+<div class="gallery">
+  <img src="https://picsum.photos/300?1" data-cat="nature" onclick="openImg(this)">
+  <img src="https://picsum.photos/300?2" data-cat="tech" onclick="openImg(this)">
+  <img src="https://picsum.photos/300?3" data-cat="nature" onclick="openImg(this)">
+  <img src="https://picsum.photos/300?4" data-cat="tech" onclick="openImg(this)">
+</div>
+
+<div id="lightbox" onclick="closeImg()">
+  <img id="lightImg">
+</div>
+
+<script>
+function filter(cat){
+  document.querySelectorAll(".gallery img").forEach(img => {
+    img.style.display = (cat === "all" || img.dataset.cat === cat) ? "block" : "none";
+  });
+}
+
+function openImg(img){
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightImg").src = img.src;
+}
+
+function closeImg(){
+  document.getElementById("lightbox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
