@@ -1,15 +1,15 @@
 Features
-🖼️ Display images in a responsive grid layout
+ Display images in a responsive grid layout
 
-🔍 Click to view full-size images (lightbox / modal view)
+ Click to view full-size images (lightbox / modal view)
 
-📱 Mobile-friendly and fully responsive design
+ Mobile-friendly and fully responsive design
 
-🎨 Clean and modern UI
+ Clean and modern UI
 
-⚡ Fast loading and optimized performance
+ Fast loading and optimized performance
 
-📂 Organized image categories (optional feature)
+ Organized image categories (optional feature)
 
 🛠️ Technologies Used
 
@@ -19,7 +19,7 @@ CSS3 (Flexbox/Grid)
 
 JavaScript (Vanilla JS)
 
-📂 Project Structure
+ Project Structure
 
 image-gallery/
 
@@ -31,7 +31,7 @@ image-gallery/
 
 │── images/
 
-💡 How It Works
+ How It Works
 
 Images are displayed in a grid layout
 
